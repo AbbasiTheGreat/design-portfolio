@@ -116,12 +116,12 @@ export default function Testimonials() {
 
   return (
     <section id="testimonials" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-28 lg:py-40">
-      {/* Brand-mark watermark, bleeding off the right edge behind the carousel */}
+      {/* Brand-mark watermark, lower left — behind the end of the quote and the name */}
       <img
         src="/brand/mark.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 top-1/2 h-[34%] -translate-y-1/2 select-none opacity-[0.12] md:-right-12 md:h-[46%] lg:-right-6 lg:h-[56%]"
+        className="pointer-events-none absolute bottom-[8%] left-[-6%] h-[26%] select-none opacity-[0.12] md:left-[4%] md:h-[34%] lg:left-[9%] lg:h-[44%]"
       />
       <div className="container-site relative">
         <div className="text-center">
