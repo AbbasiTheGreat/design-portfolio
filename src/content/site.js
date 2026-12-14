@@ -7,14 +7,12 @@ export const brand = {
 };
 
 export const contact = {
-  // TODO: confirm — the brief lists "hello@designvission@gmail.com", which is not a valid address.
-  email: 'designvission@gmail.com',
+  email: 'hello@designvission.com',
   phone: '', // e.g. '+92 300 0000000' — hidden while empty
   location: '', // e.g. 'Islamabad, Pakistan' — hidden while empty
   // Paste a Formspree endpoint (https://formspree.io/f/xxxx) to receive form submissions.
   // While empty, the form opens the visitor's email app with the message pre-filled.
   formEndpoint: '',
-  budgets: ['Under $1,000', '$1,000 – $3,000', '$3,000 – $7,500', '$7,500+', 'Not sure yet'],
 };
 
 // Only entries with a URL are shown.
@@ -134,28 +132,31 @@ export const team = [
 
 export const teamTagline = 'Different minds, unique perspectives, one creative vision.';
 
-// PLACEHOLDER testimonials — replace with real client feedback (3–5 clients).
-// `photo` and `linkedin` are optional.
+// Client testimonials. Photos come from `npm run testimonials` (shown in black
+// & white). `role` and `linkedin` are optional — hidden while empty.
 export const testimonials = [
   {
-    quote: 'Placeholder — the client’s feedback about working with Design Vision goes here. Two to three sentences reads best.',
-    name: 'Client Name',
-    role: 'Designation, Company',
-    photo: '',
+    quote:
+      'We really enjoyed working with Design Vision on our campaign. The team took the time to understand what we wanted, came up with some great creative ideas, and worked closely with us on the revisions. They were cooperative, responsive, and genuinely cared about getting things right. We’re really happy with how everything turned out!',
+    name: 'Umair Wazir',
+    role: 'CEO & Founder, Hills Dot',
+    photo: '/testimonials/umair-wazir.webp',
     linkedin: '',
   },
   {
-    quote: 'Placeholder — a second client testimonial. Mention the project, the experience and the result.',
-    name: 'Client Name',
-    role: 'Designation, Company',
-    photo: '',
+    quote:
+      'Manahil designed excellent graphics for my business. Her work is creative, clean, and very professional. She understood my brand perfectly and delivered everything on time. Highly recommended.',
+    name: 'Faisal Mehmood Khan',
+    role: 'Owner, Oleka',
+    photo: '/testimonials/faisal.webp',
     linkedin: '',
   },
   {
-    quote: 'Placeholder — a third client testimonial. Short, specific quotes feel the most authentic.',
-    name: 'Client Name',
-    role: 'Designation, Company',
-    photo: '',
+    quote:
+      'I hired them back in 2022 to design a handbook, and it turned out to be a really good experience. They were easy to work with, open to feedback and understood what I was looking for. I particularly liked how they brought their own creative input while respecting my requirements. I was happy with how the handbook turned out. Definitely worth recommending!',
+    name: 'Siddiqui Mehdi',
+    role: 'Founder, Advisor Marketing',
+    photo: '/testimonials/siddiqui-mehdi.webp',
     linkedin: '',
   },
 ];

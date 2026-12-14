@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
-    "videos": "node scripts/optimize-videos.mjs"
+    "videos": "node scripts/optimize-videos.mjs",
+    "testimonials": "node scripts/optimize-testimonials.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",

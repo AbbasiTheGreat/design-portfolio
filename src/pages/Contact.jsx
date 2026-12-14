@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { contact, socials } from '../content/site.js';
 import { Arrow, Reveal } from '../components/ui.jsx';
 
-const initial = { name: '', company: '', email: '', budget: '', message: '' };
+const initial = { name: '', company: '', email: '', message: '' };
 
 export default function Contact() {
   const [form, setForm] = useState(initial);
@@ -23,7 +23,6 @@ export default function Contact() {
         `Name: ${form.name}`,
         form.company && `Company: ${form.company}`,
         `Email: ${form.email}`,
-        form.budget && `Budget: ${form.budget}`,
         '',
         form.message,
       ].filter((l) => l !== false && l !== '').join('\n');
@@ -116,13 +115,6 @@ export default function Contact() {
                 <label className="block sm:col-span-2">
                   <span className="sr-only">Email</span>
                   <input name="email" type="email" required value={form.email} onChange={update} placeholder="Email *" autoComplete="email" className="field" />
-                </label>
-                <label className="block sm:col-span-2">
-                  <span className="sr-only">What’s your project budget?</span>
-                  <select name="budget" value={form.budget} onChange={update} className={`field cursor-pointer ${form.budget ? '' : 'text-stone'}`}>
-                    <option value="">What’s your project budget?</option>
-                    {contact.budgets.map((b) => <option key={b} value={b}>{b}</option>)}
-                  </select>
                 </label>
                 <label className="block sm:col-span-2">
                   <span className="sr-only">Describe your project and goals</span>
