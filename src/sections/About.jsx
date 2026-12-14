@@ -3,8 +3,15 @@ import { Reveal } from '../components/ui.jsx';
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-ivory-100 py-28 lg:py-40">
-      <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-20">
+    <section id="about" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-28 lg:py-40">
+      {/* Brand-mark watermark, lower right — behind the pillars and closing quote */}
+      <img
+        src="/brand/mark.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-[4%] h-[28%] select-none opacity-[0.12] md:-right-16 md:h-[40%] lg:-right-10 lg:bottom-[6%] lg:h-[52%]"
+      />
+      <div className="container-site relative grid gap-16 lg:grid-cols-12 lg:gap-20">
         {/* Brand panel */}
         <Reveal className="lg:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden bg-charcoal-900">
@@ -54,7 +61,7 @@ export default function About() {
         </div>
       </div>
 
-      <Reveal className="container-site mt-28 lg:mt-40">
+      <Reveal className="container-site relative mt-28 lg:mt-40">
         <blockquote className="mx-auto max-w-5xl text-center font-display text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.02] text-charcoal">
           <span className="text-green">“</span>{brand.closingLine}<span className="text-green">”</span>
         </blockquote>

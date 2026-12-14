@@ -115,8 +115,15 @@ export default function Testimonials() {
   if (!total) return null;
 
   return (
-    <section id="testimonials" className="scroll-mt-20 bg-ivory-100 py-28 lg:py-40">
-      <div className="container-site">
+    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-28 lg:py-40">
+      {/* Brand-mark watermark, bleeding off the right edge behind the carousel */}
+      <img
+        src="/brand/mark.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-[55%] h-[42%] -translate-y-1/2 select-none opacity-[0.12] md:-right-20 md:h-[62%] lg:-right-10 lg:h-[78%]"
+      />
+      <div className="container-site relative">
         <div className="text-center">
           <Reveal>
             <span className="eyebrow justify-center text-charcoal/60"><span className="text-green">05</span>Testimonials</span>
