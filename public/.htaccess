@@ -1,0 +1,6 @@
+# For Apache / cPanel hosting: serve index.html for app routes like /portfolio
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

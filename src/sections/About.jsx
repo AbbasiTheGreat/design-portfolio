@@ -1,0 +1,64 @@
+import { about, brand } from '../content/site.js';
+import { Reveal } from '../components/ui.jsx';
+
+export default function About() {
+  return (
+    <section id="about" className="scroll-mt-20 bg-ivory-100 py-28 lg:py-40">
+      <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-20">
+        {/* Brand panel */}
+        <Reveal className="lg:col-span-5">
+          <div className="relative aspect-[4/5] overflow-hidden bg-charcoal-900">
+            <img src="/images/dummy/hero-1.svg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+            <img
+              src="/brand/mark.png"
+              alt=""
+              className="absolute left-1/2 top-1/2 h-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl"
+            />
+            <div className="absolute inset-x-8 bottom-8 flex items-end justify-between text-ivory/70">
+              <span className="eyebrow">Design Vision</span>
+              <span className="font-display text-sm">Visions into visuals</span>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="lg:col-span-7 lg:pt-6">
+          <Reveal>
+            <span className="eyebrow text-charcoal/60"><span className="text-green">02</span>{about.eyebrow}</span>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="heading-lg mt-6 text-charcoal">{about.title}</h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <span className="mt-10 block h-px w-16 bg-green" />
+          </Reveal>
+          <div className="mt-10 grid gap-6 text-[0.98rem] leading-[1.85] text-charcoal/70 md:grid-cols-2 md:gap-10">
+            {about.paragraphs.slice(0, 2).map((p, i) => (
+              <Reveal key={i} delay={0.2 + i * 0.1}><p>{p}</p></Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.3}>
+            <p className="mt-10 font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug text-charcoal">
+              {about.paragraphs[2]}
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid gap-10 border-t border-charcoal/10 pt-12 sm:grid-cols-3">
+            {about.pillars.map((p, i) => (
+              <Reveal key={p.title} delay={0.1 * i}>
+                <span className="font-display text-sm text-green-deep">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-2xl text-charcoal">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/60">{p.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Reveal className="container-site mt-28 lg:mt-40">
+        <blockquote className="mx-auto max-w-5xl text-center font-display text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.15] text-charcoal">
+          <span className="text-green">“</span>{brand.closingLine}<span className="text-green">”</span>
+        </blockquote>
+      </Reveal>
+    </section>
+  );
+}
