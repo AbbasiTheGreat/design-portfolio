@@ -14,6 +14,22 @@ function LinkedInIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+// Pick the icon + label from the profile URL.
+function socialFor(url) {
+  if (/instagram\.com/i.test(url)) return { label: 'Instagram', Icon: InstagramIcon };
+  return { label: 'LinkedIn', Icon: LinkedInIcon };
+}
+
 function ArrowButton({ dir, onClick, className = '' }) {
   return (
     <button
@@ -63,18 +79,22 @@ function Slide({ t, active }) {
       <figcaption className="mt-8 flex flex-col items-center gap-2">
         <span className="font-display text-[1.7rem] leading-none text-charcoal">{t.name}</span>
         {t.role && <span className="text-[0.85rem] font-medium uppercase tracking-[0.14em] text-charcoal/60">{t.role}</span>}
-        {t.linkedin && (
-          <a
-            href={t.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            tabIndex={active ? 0 : -1}
-            aria-label={`${t.name} on LinkedIn`}
-            className="mt-2 grid h-9 w-9 place-items-center rounded-full border border-charcoal/15 text-charcoal transition-colors hover:bg-green hover:text-charcoal-900"
-          >
-            <LinkedInIcon />
-          </a>
-        )}
+        {t.link && (() => {
+          const { label, Icon } = socialFor(t.link);
+          return (
+            <a
+              href={t.link}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={active ? 0 : -1}
+              aria-label={`${t.name} on ${label}`}
+              title={`${t.name} on ${label}`}
+              className="mt-2 grid h-10 w-10 place-items-center rounded-full border border-charcoal/15 text-charcoal transition-colors hover:border-green hover:bg-green hover:text-charcoal-900"
+            >
+              <Icon />
+            </a>
+          );
+        })()}
       </figcaption>
     </motion.figure>
   );

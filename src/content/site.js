@@ -133,7 +133,8 @@ export const team = [
 export const teamTagline = 'Different minds, unique perspectives, one creative vision.';
 
 // Client testimonials. Photos come from `npm run testimonials` (shown in black
-// & white). `role` and `linkedin` are optional — hidden while empty.
+// & white). `role` and `link` are optional — hidden while empty. `link` can be a
+// LinkedIn or Instagram profile; the matching icon is chosen automatically.
 export const testimonials = [
   {
     quote:
@@ -141,7 +142,7 @@ export const testimonials = [
     name: 'Umair Wazir',
     role: 'CEO & Founder, Hills Dot',
     photo: '/testimonials/umair-wazir.webp',
-    linkedin: '',
+    link: 'https://www.linkedin.com/in/umairwazir/',
   },
   {
     quote:
@@ -149,7 +150,7 @@ export const testimonials = [
     name: 'Faisal Mehmood Khan',
     role: 'Owner, Oleka',
     photo: '/testimonials/faisal.webp',
-    linkedin: '',
+    link: 'https://www.instagram.com/olekallc/',
   },
   {
     quote:
@@ -157,6 +158,6 @@ export const testimonials = [
     name: 'Siddiqui Mehdi',
     role: 'Founder, Advisor Marketing',
     photo: '/testimonials/siddiqui-mehdi.webp',
-    linkedin: '',
+    link: 'https://www.linkedin.com/in/irtazamehdi/',
   },
 ];
