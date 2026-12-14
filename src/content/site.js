@@ -156,7 +156,7 @@ export const testimonials = [
     quote:
       'I hired them back in 2022 to design a handbook, and it turned out to be a really good experience. They were easy to work with, open to feedback and understood what I was looking for. I particularly liked how they brought their own creative input while respecting my requirements. I was happy with how the handbook turned out. Definitely worth recommending!',
     name: 'Siddiqui Mehdi',
-    role: 'Founder, Advisor Marketing',
+    role: 'Advisor Marketing Mastery',
     photo: '/testimonials/siddiqui-mehdi.webp',
     link: 'https://www.linkedin.com/in/irtazamehdi/',
   },
