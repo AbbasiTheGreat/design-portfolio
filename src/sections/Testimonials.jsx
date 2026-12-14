@@ -121,7 +121,7 @@ export default function Testimonials() {
         src="/brand/mark.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-[55%] h-[42%] -translate-y-1/2 select-none opacity-[0.12] md:-right-20 md:h-[62%] lg:-right-10 lg:h-[78%]"
+        className="pointer-events-none absolute -right-16 top-1/2 h-[34%] -translate-y-1/2 select-none opacity-[0.12] md:-right-12 md:h-[46%] lg:-right-6 lg:h-[56%]"
       />
       <div className="container-site relative">
         <div className="text-center">

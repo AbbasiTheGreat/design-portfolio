@@ -27,7 +27,7 @@ export const nav = [
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'About Us', to: '/#about' },
   { label: 'Services', to: '/#services' },
-  { label: 'Our Team', to: '/team' },
+  { label: 'Our Team', to: '/#team' },
   { label: 'Testimonials', to: '/#testimonials' },
 ];
 
