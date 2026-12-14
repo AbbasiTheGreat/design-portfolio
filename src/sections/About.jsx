@@ -11,9 +11,11 @@ export default function About() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 bottom-[4%] h-[28%] select-none opacity-[0.12] md:-right-16 md:h-[40%] lg:-right-10 lg:bottom-[6%] lg:h-[52%]"
       />
-      <div className="container-site relative grid gap-16 lg:grid-cols-12 lg:gap-20">
+      {/* Grid: brand panel (top left), text (right, spans both rows), closing
+          quote (under the panel on desktop; last on mobile). */}
+      <div className="container-site relative grid gap-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-14">
         {/* Brand panel */}
-        <Reveal className="lg:col-span-5">
+        <Reveal className="lg:col-span-5 lg:row-start-1">
           <div className="relative aspect-[4/5] overflow-hidden bg-charcoal-900">
             <img src="/images/dummy/hero-1.svg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
             <img
@@ -28,7 +30,7 @@ export default function About() {
           </div>
         </Reveal>
 
-        <div className="lg:col-span-7 lg:pt-6">
+        <div className="lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:pt-6">
           <Reveal>
             <span className="eyebrow text-charcoal/60"><span className="text-green">02</span>{about.eyebrow}</span>
           </Reveal>
@@ -59,13 +61,14 @@ export default function About() {
             ))}
           </div>
         </div>
-      </div>
 
-      <Reveal className="container-site relative mt-28 lg:mt-40">
-        <blockquote className="mx-auto max-w-5xl text-center font-display text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.02] text-charcoal">
-          <span className="text-green">“</span>{brand.closingLine}<span className="text-green">”</span>
-        </blockquote>
-      </Reveal>
+        {/* Closing quote — sits in the space under the brand panel */}
+        <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+          <blockquote className="font-display text-[clamp(1.8rem,2.6vw,2.5rem)] leading-[1.08] text-charcoal">
+            <span className="text-green">“</span>{brand.closingLine}<span className="text-green">”</span>
+          </blockquote>
+        </Reveal>
+      </div>
     </section>
   );
 }

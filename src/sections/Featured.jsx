@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { featured } from '../content/site.js';
-import { Arrow, Reveal, RevealImage, SectionHeading } from '../components/ui.jsx';
+import { Reveal, RevealImage, SectionHeading } from '../components/ui.jsx';
 
 // One clean row of landscape cards, aligned along the top.
 
@@ -45,14 +45,6 @@ export default function Featured() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-24 flex flex-col items-center gap-6 text-center">
-          <p className="max-w-md text-[1rem] text-charcoal/60">There is more where this came from.</p>
-          <Link to="/portfolio" className="btn btn-dark">
-            <span>See All Our Projects</span>
-            <Arrow className="btn-arrow h-3 w-6" />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );
