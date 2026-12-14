@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { categoryName } from '../content/portfolio.js';
 import { Arrow } from './ui.jsx';
+import MapTour from './MapTour.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -70,6 +71,8 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
                     className="max-h-full max-w-full shadow-2xl"
                     onClick={(e) => e.stopPropagation()}
                   />
+                ) : item.category === 'illustrated-maps' ? (
+                  <MapTour src={item.full} alt={`${categoryName(item.category)} project`} />
                 ) : (
                   <img
                     src={item.full}

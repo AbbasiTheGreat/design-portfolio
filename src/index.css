@@ -113,7 +113,24 @@
   animation: marquee 40s linear infinite;
 }
 
+/* Illustrated-map "camera tour": hold on the full map, glide into four
+   regions, pull back out. translate % is of the image's own size; at scale s
+   the frame stays covered while |translate| <= (s - 1) / 2. */
+@keyframes map-tour {
+  0%, 8%   { transform: translate(0, 0) scale(1); }
+  26%      { transform: translate(30%, 32%) scale(2.1); }   /* upper left  */
+  44%      { transform: translate(-28%, 26%) scale(2.1); }  /* upper right */
+  60%      { transform: translate(0, -8%) scale(1.8); }     /* centre      */
+  78%      { transform: translate(26%, -30%) scale(2); }    /* lower left  */
+  92%, 100% { transform: translate(0, 0) scale(1); }
+}
+.map-tour {
+  animation: map-tour 32s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee { animation: none; }
+  .map-tour { animation: none; }
 }

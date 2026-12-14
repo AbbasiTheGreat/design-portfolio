@@ -77,8 +77,8 @@ function Slide({ t, active }) {
       </blockquote>
 
       <figcaption className="mt-8 flex flex-col items-center gap-2">
-        <span className="font-display text-[1.7rem] leading-none text-charcoal">{t.name}</span>
-        {t.role && <span className="text-[0.85rem] font-medium uppercase tracking-[0.14em] text-charcoal/60">{t.role}</span>}
+        <span className="font-display text-[2rem] leading-none text-charcoal sm:text-[2.3rem]">{t.name}</span>
+        {t.role && <span className="mt-1 text-[0.95rem] font-medium uppercase tracking-[0.14em] text-charcoal/70 sm:text-[1.05rem]">{t.role}</span>}
         {t.link && (() => {
           const { label, Icon } = socialFor(t.link);
           return (
@@ -126,7 +126,7 @@ export default function Testimonials() {
       <div className="container-site relative">
         <div className="text-center">
           <Reveal>
-            <span className="eyebrow justify-center text-charcoal/60"><span className="text-green">05</span>Testimonials</span>
+            <span className="eyebrow justify-center !text-[1.05rem] text-charcoal/75 sm:!text-[1.15rem]"><span className="text-green">05</span>Testimonials</span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="heading-lg mt-6 text-charcoal">Here’s What Our Clients Say</h2>

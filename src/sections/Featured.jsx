@@ -2,14 +2,7 @@ import { Link } from 'react-router-dom';
 import { featured } from '../content/site.js';
 import { Arrow, Reveal, RevealImage, SectionHeading } from '../components/ui.jsx';
 
-// Editorial, asymmetric layout: alternating wide/narrow columns with offsets.
-const layout = [
-  'lg:col-span-7',
-  'lg:col-span-5 lg:mt-40',
-  'lg:col-span-5 lg:-mt-24',
-  'lg:col-span-7 lg:mt-16',
-];
-const ratios = ['aspect-[4/5] lg:aspect-[6/5]', 'aspect-[4/5]', 'aspect-[4/5]', 'aspect-[4/5] lg:aspect-[6/5]'];
+// One clean row of landscape cards, aligned along the top.
 
 export default function Featured() {
   return (
@@ -22,15 +15,15 @@ export default function Featured() {
           intro="Brand identities, publications, illustration and campaigns — a glimpse of the work we are proud to put our name to."
         />
 
-        <div className="mt-20 grid gap-x-10 gap-y-16 lg:mt-28 lg:grid-cols-12 lg:gap-x-16">
+        <div className="mt-20 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
           {featured.map((item, i) => (
-            <Reveal key={i} className={layout[i % layout.length]} delay={(i % 2) * 0.1}>
+            <Reveal key={i} delay={i * 0.1}>
               <Link to={item.to} className="group block" aria-label={`${item.title} — ${item.category}`}>
                 <div className="relative">
                   <RevealImage
                     src={item.image}
                     alt=""
-                    className={ratios[i % ratios.length]}
+                    className="aspect-[3/2]"
                     imgClassName="transition-transform duration-[1.6s] ease-lux group-hover:scale-[1.05]"
                   />
                   <div className="pointer-events-none absolute inset-0 grid place-items-center">

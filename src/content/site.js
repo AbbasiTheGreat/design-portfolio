@@ -68,7 +68,6 @@ export const featured = [
   { title: 'Project Name', category: 'Book Design', image: '/images/dummy/featured-1.svg', to: '/portfolio?c=book-design' },
   { title: 'Project Name', category: 'Brand Design', image: '/images/dummy/featured-2.svg', to: '/portfolio?c=brand-design' },
   { title: 'Project Name', category: 'Publication', image: '/images/dummy/featured-3.svg', to: '/portfolio?c=unicef' },
-  { title: 'Project Name', category: 'Digital Art', image: '/images/dummy/featured-4.svg', to: '/portfolio?c=digital-art' },
 ];
 
 export const about = {

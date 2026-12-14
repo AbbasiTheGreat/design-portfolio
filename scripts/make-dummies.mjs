@@ -82,17 +82,19 @@ const objects = {
     <rect x="360" y="300" width="160" height="6" fill="${a}" opacity="0.8"/>`,
 };
 
+// Landscape 3:2 canvas (1500x1000); the objects above were drawn on a
+// 1200x1500 grid, so they're scaled + centred into the landscape frame.
 for (const f of featured) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="light" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="40" stdDeviation="40" flood-color="#000" flood-opacity="0.35"/></filter>
     ${grain('grain', 0.16)}
   </defs>
-  <rect width="1200" height="1500" fill="${f.bg}"/>
-  <rect width="1200" height="1500" fill="url(#light)"/>
-  ${objects[f.shape](f.obj, f.accent)}
-  <rect width="1200" height="1500" filter="url(#grain)"/>
+  <rect width="1500" height="1000" fill="${f.bg}"/>
+  <rect width="1500" height="1000" fill="url(#light)"/>
+  <g transform="translate(300 20) scale(0.75)">${objects[f.shape](f.obj, f.accent)}</g>
+  <rect width="1500" height="1000" filter="url(#grain)"/>
 </svg>`;
   await fs.writeFile(path.join(OUT, `${f.name}.svg`), svg);
 }
