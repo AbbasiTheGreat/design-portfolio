@@ -56,7 +56,7 @@ export default function Testimonials() {
               transition={{ duration: 0.8, ease }}
               className="relative"
             >
-              <blockquote className="font-display text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.3] text-charcoal">
+              <blockquote className="font-display text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.15] text-charcoal">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-12 flex items-center gap-5 border-t border-charcoal/10 pt-8">
@@ -67,7 +67,7 @@ export default function Testimonials() {
                 )}
                 <div className="flex-1">
                   <p className="font-medium text-charcoal">{t.name}</p>
-                  <p className="text-sm text-stone">{t.role}</p>
+                  <p className="text-[1rem] text-stone">{t.role}</p>
                 </div>
                 {t.linkedin && (
                   <a href={t.linkedin} target="_blank" rel="noreferrer" aria-label={`${t.name} on LinkedIn`} className="grid h-10 w-10 place-items-center rounded-full border border-charcoal/15 text-charcoal transition-colors hover:bg-green hover:text-charcoal-900">

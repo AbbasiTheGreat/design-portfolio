@@ -34,17 +34,17 @@ export default function Featured() {
                     imgClassName="transition-transform duration-[1.6s] ease-lux group-hover:scale-[1.05]"
                   />
                   <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                    <span className="grid h-28 w-28 scale-50 place-items-center rounded-full bg-ivory/95 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-charcoal opacity-0 backdrop-blur transition-all duration-700 ease-lux group-hover:scale-100 group-hover:opacity-100">
+                    <span className="grid h-28 w-28 scale-50 place-items-center rounded-full bg-ivory/95 text-[0.8rem] font-medium uppercase tracking-[0.2em] text-charcoal opacity-0 backdrop-blur transition-all duration-700 ease-lux group-hover:scale-100 group-hover:opacity-100">
                       View
                     </span>
                   </div>
                 </div>
                 <div className="mt-6 flex items-start justify-between gap-6 border-t border-charcoal/10 pt-5">
                   <div>
-                    <h3 className="font-display text-[1.7rem] leading-tight text-charcoal transition-colors duration-500 group-hover:text-green-deep">
+                    <h3 className="font-display text-[1.7rem] leading-[1.05] text-charcoal transition-colors duration-500 group-hover:text-green-deep">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-stone">{item.category}</p>
+                    <p className="mt-1 text-[0.85rem] uppercase tracking-[0.2em] text-stone">{item.category}</p>
                   </div>
                   <span className="font-display text-lg text-charcoal/30">{String(i + 1).padStart(2, '0')}</span>
                 </div>
@@ -54,7 +54,7 @@ export default function Featured() {
         </div>
 
         <Reveal className="mt-24 flex flex-col items-center gap-6 text-center">
-          <p className="max-w-md text-sm text-charcoal/60">There is more where this came from.</p>
+          <p className="max-w-md text-[1rem] text-charcoal/60">There is more where this came from.</p>
           <Link to="/portfolio" className="btn btn-dark">
             <span>See All Our Projects</span>
             <Arrow className="btn-arrow h-3 w-6" />

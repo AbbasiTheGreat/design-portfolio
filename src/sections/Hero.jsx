@@ -74,9 +74,12 @@ export default function Hero() {
               {slide.eyebrow}
             </motion.span>
 
-            <h1 className="heading-xl mt-8">
+            {/* flex column: stops the line masks' negative margins from collapsing */}
+            <h1 className="heading-xl mt-8 flex flex-col">
               {slide.title.map((line, i) => (
-                <span key={line} className="block overflow-hidden pb-2">
+                // Padding + equal negative margin: room for ascenders/descenders
+                // inside the reveal mask without adding space between lines.
+                <span key={line} className="-my-[0.12em] block overflow-hidden py-[0.12em]">
                   <motion.span
                     className="block"
                     variants={{ hidden: { y: '110%' }, show: { y: 0 }, exit: { y: '-110%' } }}
@@ -109,16 +112,13 @@ export default function Hero() {
             <span>See What We Create</span>
             <Arrow className="btn-arrow h-3 w-6" />
           </Link>
-          <Link to="/contact" className="btn btn-outline-light">
-            <span>Start a Project</span>
-          </Link>
         </motion.div>
       </div>
 
       {/* Slide controls */}
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-site flex items-center justify-between gap-6 pb-8">
-          <div className="hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.3em] text-ivory/50 sm:flex">
+          <div className="hidden items-center gap-3 text-[0.8rem] uppercase tracking-[0.3em] text-ivory/50 sm:flex">
             <span className="relative block h-10 w-px overflow-hidden bg-ivory/20">
               <motion.span
                 className="absolute inset-x-0 top-0 h-1/2 bg-ivory"

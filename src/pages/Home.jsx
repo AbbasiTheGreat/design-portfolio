@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Hero from '../sections/Hero.jsx';
+import Stats from '../sections/Stats.jsx';
 import Featured from '../sections/Featured.jsx';
 import Marquee from '../sections/Marquee.jsx';
 import About from '../sections/About.jsx';
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Stats />
       <Featured />
       <Marquee />
       <About />

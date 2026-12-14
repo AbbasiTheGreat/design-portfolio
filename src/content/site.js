@@ -29,7 +29,7 @@ export const nav = [
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'About Us', to: '/#about' },
   { label: 'Services', to: '/#services' },
-  { label: 'Our Team', to: '/#team' },
+  { label: 'Our Team', to: '/team' },
   { label: 'Testimonials', to: '/#testimonials' },
 ];
 
@@ -53,6 +53,16 @@ export const heroSlides = [
     subtitle: 'Designed to be remembered',
     image: '/images/dummy/hero-3.svg',
   },
+];
+
+// Counters shown just below the hero banner (they count up from 0 on scroll).
+export const stats = [
+  { value: 50, suffix: '+', label: 'Books' },
+  { value: 30, suffix: '+', label: 'Published Research Volumes' },
+  { value: 3, suffix: '+', label: 'Events' },
+  { value: 6, suffix: '+', label: 'Conferences' },
+  { value: 15, suffix: '+', label: 'City Maps' },
+  { value: 100, suffix: '+', label: 'Illustrations' },
 ];
 
 // DUMMY featured work — replace image/title/category with real projects.
@@ -87,13 +97,42 @@ export const services = [
   { title: 'Development Sector Communication', text: 'Clear, culturally aware material for UN agencies and NGOs, in English and Urdu.' },
 ];
 
+// `bio` (from "Meet Our Creative Team.docx") is shown only on the Our Team
+// page — the landing page shows photo + role only.
 export const team = [
-  { name: 'Manahil Raza', role: 'CEO & Designer', photo: '/team/manahil-raza.webp' },
-  { name: 'Muzammil Abbasi', role: 'Head Designer', photo: '/team/muzammil-abbasi.webp' },
-  { name: 'Maryam Murtaza', role: 'Illustrator', photo: '/team/maryam-murtaza.webp' },
-  { name: 'Komal', role: 'Junior Designer', photo: '/team/komal.webp' },
-  { name: 'Shumaila Ahmad', role: 'Marketing Manager', photo: '/team/shumaila-ahmad.webp' },
+  {
+    name: 'Manahil Raza',
+    role: 'CEO & Designer',
+    photo: '/team/manahil-raza.webp',
+    bio: 'I don’t just design visuals; I shape how ideas are seen, felt, and remembered. Building Design Vission around bold thinking, thoughtful creativity, and design with a point of view.',
+  },
+  {
+    name: 'Muzammil Abbasi',
+    role: 'Head Designer',
+    photo: '/team/muzammil-abbasi.webp',
+    bio: 'I turn creative ideas into impactful designs that communicate with purpose. From visual direction to the smallest details, I strive to create work that is distinctive, meaningful, and memorable.',
+  },
+  {
+    name: 'Maryam Murtaza',
+    role: 'Illustrator',
+    photo: '/team/maryam-murtaza.webp',
+    bio: 'I love transforming ideas into expressive illustrations through creativity, colour, and artistic detail. My focus is on creating unique visuals that communicate ideas, add depth, and bring concepts to life.',
+  },
+  {
+    name: 'Komal',
+    role: 'Junior Designer',
+    photo: '/team/komal.webp',
+    bio: 'I approach every project with curiosity and an open mind. I enjoy exploring creative possibilities, learning new techniques, and transforming simple ideas into engaging visual experiences.',
+  },
+  {
+    name: 'Shumaila Ahmad',
+    role: 'Marketing Manager',
+    photo: '/team/shumaila-ahmad.webp',
+    bio: 'I believe every great brand has a story worth sharing. I focus on shaping that story through strategic thinking, meaningful communication, and creative marketing that builds lasting connections.',
+  },
 ];
+
+export const teamTagline = 'Different minds, unique perspectives, one creative vision.';
 
 // PLACEHOLDER testimonials — replace with real client feedback (3–5 clients).
 // `photo` and `linkedin` are optional.

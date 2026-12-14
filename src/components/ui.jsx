@@ -66,7 +66,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', dark = f
       </div>
       {intro && (
         <Reveal delay={0.2} className={align === 'center' ? 'lg:col-span-12' : 'lg:col-span-4 lg:col-start-9'}>
-          <p className={`text-[0.95rem] leading-relaxed ${dark ? 'text-ivory/60' : 'text-charcoal/60'}`}>{intro}</p>
+          <p className={`text-[1.08rem] leading-relaxed ${dark ? 'text-ivory/60' : 'text-charcoal/60'}`}>{intro}</p>
         </Reveal>
       )}
     </div>

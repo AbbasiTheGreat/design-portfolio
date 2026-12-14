@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import { team } from '../content/site.js';
-import { Reveal, SectionHeading } from '../components/ui.jsx';
+import { Arrow, Reveal, SectionHeading } from '../components/ui.jsx';
 
 export default function Team() {
   return (
@@ -14,7 +15,7 @@ export default function Team() {
 
         <div className="mt-20 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
           {team.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.08} className={i % 2 === 1 ? 'lg:mt-16' : ''}>
+            <Reveal key={m.name} delay={i * 0.08}>
               <figure className="group">
                 <div className="relative aspect-[4/5] overflow-hidden bg-ivory-200">
                   {/* Unified warm monochrome treatment that blooms to colour on hover */}
@@ -27,13 +28,20 @@ export default function Team() {
                   <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-green transition-transform duration-700 ease-lux group-hover:scale-x-100" />
                 </div>
                 <figcaption className="mt-5">
-                  <h3 className="font-display text-[1.45rem] leading-tight text-charcoal">{m.name}</h3>
-                  <p className="mt-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-stone">{m.role}</p>
+                  <h3 className="font-display text-[1.45rem] leading-[1.05] text-charcoal">{m.name}</h3>
+                  <p className="mt-2 text-[0.85rem] font-medium uppercase tracking-[0.14em] text-charcoal/70">{m.role}</p>
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-20 flex justify-center">
+          <Link to="/team" className="btn btn-dark">
+            <span>Meet the Full Team</span>
+            <Arrow className="btn-arrow h-3 w-6" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

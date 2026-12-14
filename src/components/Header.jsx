@@ -50,7 +50,7 @@ export default function Header() {
                 key={item.label}
                 to={item.to}
                 aria-current={isActive(item.to) ? 'page' : undefined}
-                className="link-underline text-[0.72rem] font-normal uppercase tracking-[0.18em] opacity-90 hover:opacity-100"
+                className="link-underline text-[0.8rem] font-normal uppercase tracking-[0.18em] opacity-90 hover:opacity-100"
               >
                 {item.label}
               </Link>
@@ -104,15 +104,15 @@ export default function Header() {
                   transition={{ duration: 0.8, ease, delay: 0.25 + i * 0.06 }}
                 >
                   <Link to={item.to} className="group flex items-baseline gap-5 py-1">
-                    <span className="w-6 text-xs text-green">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="font-display text-[clamp(2.2rem,9vw,3.5rem)] leading-tight transition-colors group-hover:text-green">
+                    <span className="w-6 text-[0.85rem] text-green">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-display text-[clamp(2.2rem,9vw,3.5rem)] leading-[1.05] transition-colors group-hover:text-green">
                       {item.label}
                     </span>
                   </Link>
                 </motion.div>
               ))}
             </nav>
-            <div className="container-site border-t border-ivory/10 py-7 text-sm text-ivory/60">
+            <div className="container-site border-t border-ivory/10 py-7 text-[1rem] text-ivory/60">
               <a href={`mailto:${contact.email}`} className="hover:text-ivory">{contact.email}</a>
             </div>
           </motion.div>

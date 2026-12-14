@@ -57,7 +57,7 @@ export default function Contact() {
             <h1 className="heading-xl mt-8 text-charcoal">Let’s Make it Happen</h1>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-10 max-w-md text-[0.98rem] leading-relaxed text-charcoal/65">
+            <p className="mt-10 max-w-md text-[1.08rem] leading-relaxed text-charcoal/65">
               Tell us about your project and goals. We’ll get back to you to talk through ideas, timelines and
               how we can bring your vision to life.
             </p>
@@ -65,20 +65,20 @@ export default function Contact() {
 
           <Reveal delay={0.3} className="mt-14 space-y-8 border-t border-charcoal/10 pt-10">
             <div>
-              <p className="text-[0.68rem] uppercase tracking-[0.2em] text-stone">Email</p>
+              <p className="text-[0.8rem] uppercase tracking-[0.2em] text-stone">Email</p>
               <a href={`mailto:${contact.email}`} className="link-underline mt-2 inline-block font-display text-2xl text-charcoal">
                 {contact.email}
               </a>
             </div>
             {contact.phone && (
               <div>
-                <p className="text-[0.68rem] uppercase tracking-[0.2em] text-stone">Phone</p>
+                <p className="text-[0.8rem] uppercase tracking-[0.2em] text-stone">Phone</p>
                 <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="link-underline mt-2 inline-block font-display text-2xl text-charcoal">{contact.phone}</a>
               </div>
             )}
             {contact.location && (
               <div>
-                <p className="text-[0.68rem] uppercase tracking-[0.2em] text-stone">Studio</p>
+                <p className="text-[0.8rem] uppercase tracking-[0.2em] text-stone">Studio</p>
                 <p className="mt-2 font-display text-2xl text-charcoal">{contact.location}</p>
               </div>
             )}
@@ -86,7 +86,7 @@ export default function Contact() {
               <ul className="flex flex-wrap gap-6">
                 {activeSocials.map((s) => (
                   <li key={s.name}>
-                    <a href={s.url} target="_blank" rel="noreferrer" className="link-underline text-xs uppercase tracking-[0.2em] text-charcoal">{s.name}</a>
+                    <a href={s.url} target="_blank" rel="noreferrer" className="link-underline text-[0.85rem] uppercase tracking-[0.2em] text-charcoal">{s.name}</a>
                   </li>
                 ))}
               </ul>
@@ -130,14 +130,14 @@ export default function Contact() {
                 </label>
               </div>
               <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-                <p className="text-xs text-stone">* Required</p>
+                <p className="text-[0.85rem] text-stone">* Required</p>
                 <button type="submit" disabled={status === 'sending'} className="btn btn-dark disabled:opacity-60">
                   <span>{status === 'sending' ? 'Sending…' : 'Send Message'}</span>
                   <Arrow className="btn-arrow h-3 w-6" />
                 </button>
               </div>
               {status === 'error' && (
-                <p className="mt-6 text-sm text-red-700" role="alert">
+                <p className="mt-6 text-[1rem] text-red-700" role="alert">
                   Something went wrong. Please email us directly at {contact.email}.
                 </p>
               )}
