@@ -51,7 +51,29 @@ export default function Services() {
         </div>
 
         {/* Single-row slider: swipe / trackpad / arrow buttons */}
-        <Reveal className="mt-20">
+        <Reveal className="relative mt-20 md:px-20">
+          {/* Side arrows (tablet & desktop) sit in their own gutters beside the
+              cards — never on top of them. */}
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous services"
+            className={`absolute left-0 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full bg-green text-charcoal-900 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-ivory md:grid ${
+              edges.start ? 'pointer-events-none scale-75 opacity-0' : 'opacity-100'
+            }`}
+          >
+            <Arrow className="h-3 w-6 rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next services"
+            className={`absolute right-0 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full bg-green text-charcoal-900 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-ivory md:grid ${
+              edges.end ? 'pointer-events-none scale-75 opacity-0' : 'opacity-100'
+            }`}
+          >
+            <Arrow className="h-3 w-6" />
+          </button>
           <ul
             ref={track}
             onScroll={measure}
@@ -84,7 +106,8 @@ export default function Services() {
         {/* Controls */}
         <div className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-6">
-            <div className="flex gap-2">
+            {/* Bottom arrows on phones only — side arrows take over from tablet up */}
+            <div className="flex gap-2 md:hidden">
               <button
                 type="button"
                 onClick={() => step(-1)}
