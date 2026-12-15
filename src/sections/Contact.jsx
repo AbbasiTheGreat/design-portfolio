@@ -68,18 +68,17 @@ export default function Contact() {
           <Reveal delay={0.1}>
             {/* Stacked editorial lockup: tight, overlapping lines; green "to"
                 tucked under the W; smaller "New Project" with a green "?". */}
-            <div className="relative mt-10 w-fit text-[clamp(4rem,9vw,8.5rem)]">
-              <h2 className="font-display leading-[0.72] text-charcoal" aria-label="Want to start a new project?">
-                <span className="block" aria-hidden="true">Want</span>
-                <span className="-mt-[0.04em] block whitespace-nowrap" aria-hidden="true">
-                  <span className="relative top-[-0.06em] mr-[0.02em] text-[0.66em] text-green">to</span>Start a
-                </span>
-                <span className="mt-[0.1em] block whitespace-nowrap pl-[0.08em] text-[0.575em] leading-none" aria-hidden="true">
-                  New Project<span className="text-green">?</span>
-                </span>
-              </h2>
-              <p className="ml-[42%] mt-[0.5em] whitespace-nowrap font-display text-[0.3em] leading-none text-green">or just say Hello...</p>
-            </div>
+            {/* The client's own artwork ("Design Vision New logo-05"), trimmed of
+                its empty margins — public/brand/contact-lockup.webp */}
+            <h2 className="mt-12">
+              <img
+                src="/brand/contact-lockup.webp"
+                width="917"
+                height="451"
+                alt="Want to start a new project? Or just say hello..."
+                className="h-auto w-full max-w-[640px]"
+              />
+            </h2>
           </Reveal>
         </div>
 
