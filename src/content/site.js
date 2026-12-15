@@ -10,9 +10,9 @@ export const contact = {
   email: 'hello@designvission.com',
   phone: '', // e.g. '+92 300 0000000' — hidden while empty
   location: '', // e.g. 'Islamabad, Pakistan' — hidden while empty
-  // Paste a Formspree endpoint (https://formspree.io/f/xxxx) to receive form submissions.
-  // While empty, the form opens the visitor's email app with the message pre-filled.
-  formEndpoint: '',
+  // The contact form posts here. /api/contact (api/contact.js) emails the
+  // enquiry to the studio inbox via the Hostinger mailbox.
+  formEndpoint: '/api/contact',
 };
 
 // Only entries with a URL are shown.

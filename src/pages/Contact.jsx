@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { contact, socials } from '../content/site.js';
 import { Arrow, Reveal } from '../components/ui.jsx';
 
-const initial = { name: '', company: '', email: '', message: '' };
+const initial = { name: '', company: '', email: '', message: '', _gotcha: '' };
 
 export default function Contact() {
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [errorText, setErrorText] = useState('');
 
   useEffect(() => {
     document.title = 'Contact — Design Vision';
@@ -31,16 +32,19 @@ export default function Contact() {
     }
 
     setStatus('sending');
+    setErrorText('');
     try {
       const res = await fetch(contact.formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || '');
       setStatus('sent');
       setForm(initial);
-    } catch {
+    } catch (err) {
+      setErrorText(err.message);
       setStatus('error');
     }
   };
@@ -120,6 +124,11 @@ export default function Contact() {
                   <span className="sr-only">Describe your project and goals</span>
                   <textarea name="message" required rows={5} value={form.message} onChange={update} placeholder="Describe your project and goals *" className="field resize-none" />
                 </label>
+                {/* Honeypot: hidden from people, tempting to spam bots. */}
+                <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                  Leave this empty
+                  <input name="_gotcha" tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={update} />
+                </label>
               </div>
               <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
                 <p className="text-[0.85rem] text-stone">* Required</p>
@@ -130,7 +139,8 @@ export default function Contact() {
               </div>
               {status === 'error' && (
                 <p className="mt-6 text-[1rem] text-red-700" role="alert">
-                  Something went wrong. Please email us directly at {contact.email}.
+                  {errorText || 'Something went wrong.'} You can also email us directly at{' '}
+                  <a href={`mailto:${contact.email}`} className="underline">{contact.email}</a>.
                 </p>
               )}
             </form>
