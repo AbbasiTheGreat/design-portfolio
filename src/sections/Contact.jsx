@@ -66,18 +66,19 @@ export default function Contact() {
             <span className="eyebrow eyebrow-lg text-charcoal/75">Contact Us</span>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="relative mt-10 w-fit">
-              <h2 className="font-display text-[clamp(3.4rem,7.5vw,7rem)] leading-[0.9] text-charcoal">
-                <span className="block">Want to</span>
-                <span className="block pl-[1.1em]">start</span>
-                <span className="block">
-                  a <span className="text-green">new</span>
+            {/* Stacked editorial lockup: tight, overlapping lines; green "to"
+                tucked under the W; smaller "New Project" with a green "?". */}
+            <div className="relative mt-10 w-fit text-[clamp(4rem,9vw,8.5rem)]">
+              <h2 className="font-display leading-[0.72] text-charcoal" aria-label="Want to start a new project?">
+                <span className="block" aria-hidden="true">Want</span>
+                <span className="-mt-[0.04em] block whitespace-nowrap" aria-hidden="true">
+                  <span className="relative top-[-0.06em] mr-[0.02em] text-[0.66em] text-green">to</span>Start a
                 </span>
-                <span className="block pl-[0.9em]">project?</span>
+                <span className="mt-[0.1em] block whitespace-nowrap pl-[0.08em] text-[0.575em] leading-none" aria-hidden="true">
+                  New Project<span className="text-green">?</span>
+                </span>
               </h2>
-              {/* Small outline circle — a quiet editorial accent */}
-              <span className="absolute right-[6%] top-[24%] hidden h-12 w-12 rounded-full border border-charcoal/40 sm:block" aria-hidden="true" />
-              <p className="mt-8 text-right font-display text-[clamp(1.3rem,2vw,1.75rem)] text-charcoal/80">Or just say hello.</p>
+              <p className="ml-[42%] mt-[0.5em] whitespace-nowrap font-display text-[0.3em] leading-none text-green">or just say Hello...</p>
             </div>
           </Reveal>
         </div>
