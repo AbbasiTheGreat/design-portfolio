@@ -67,6 +67,9 @@ export default async function handler(req, res) {
     port,
     secure: port === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
+    // Greet the mail server as our own domain. Without this, nodemailer uses
+    // the serverless machine's internal hostname, which spam filters penalise.
+    name: SMTP_USER.split('@')[1] || 'designvission.com',
   });
 
   const rows = [
