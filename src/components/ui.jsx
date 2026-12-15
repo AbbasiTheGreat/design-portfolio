@@ -50,19 +50,20 @@ export function Arrow({ className = 'h-3 w-6' }) {
   );
 }
 
-export function SectionHeading({ eyebrow, title, intro, align = 'left', dark = false, number }) {
+export function SectionHeading({ eyebrow, title, intro, align = 'left', dark = false }) {
+  // Without a title, the label itself is the section's heading.
+  const Label = title ? 'span' : 'h2';
   return (
     <div className={`grid gap-8 lg:grid-cols-12 lg:items-end ${align === 'center' ? 'text-center' : ''}`}>
       <div className={align === 'center' ? 'lg:col-span-12' : 'lg:col-span-7'}>
         <Reveal>
-          <span className={`eyebrow ${dark ? 'text-ivory/70' : 'text-charcoal/60'}`}>
-            {number && <span className="text-green">{number}</span>}
-            {eyebrow}
-          </span>
+          <Label className={`eyebrow eyebrow-lg ${dark ? 'text-ivory/75' : 'text-charcoal/75'}`}>{eyebrow}</Label>
         </Reveal>
-        <Reveal delay={0.1}>
-          <h2 className={`heading-lg mt-6 ${dark ? 'text-ivory' : 'text-charcoal'}`}>{title}</h2>
-        </Reveal>
+        {title && (
+          <Reveal delay={0.1}>
+            <h2 className={`heading-lg mt-6 ${dark ? 'text-ivory' : 'text-charcoal'}`}>{title}</h2>
+          </Reveal>
+        )}
       </div>
       {intro && (
         <Reveal delay={0.2} className={align === 'center' ? 'lg:col-span-12' : 'lg:col-span-4 lg:col-start-9'}>

@@ -3,7 +3,7 @@ import { Reveal } from '../components/ui.jsx';
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-28 lg:py-40">
+    <section id="about" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-20 lg:py-28">
       {/* Brand-mark watermark, lower right — behind the pillars and closing quote */}
       <img
         src="/brand/mark.png"
@@ -32,7 +32,7 @@ export default function About() {
 
         <div className="lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:pt-6">
           <Reveal>
-            <span className="eyebrow text-charcoal/60"><span className="text-green">02</span>{about.eyebrow}</span>
+            <span className="eyebrow eyebrow-lg text-charcoal/75">{about.eyebrow}</span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="heading-lg mt-6 text-charcoal">{about.title}</h2>
@@ -40,23 +40,23 @@ export default function About() {
           <Reveal delay={0.15}>
             <span className="mt-10 block h-px w-16 bg-green" />
           </Reveal>
-          <div className="mt-10 grid gap-6 text-[1.08rem] leading-[1.85] text-charcoal/70 md:grid-cols-2 md:gap-10">
+          {/* All text left-aligned and justified (client request) */}
+          <div className="mt-10 space-y-6 text-justify text-[1.12rem] leading-[1.85] text-charcoal/75 hyphens-auto [text-align-last:left]">
             {about.paragraphs.slice(0, 2).map((p, i) => (
               <Reveal key={i} delay={0.2 + i * 0.1}><p>{p}</p></Reveal>
             ))}
           </div>
           <Reveal delay={0.3}>
-            <p className="mt-10 font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.15] text-charcoal">
+            <p className="mt-10 text-justify font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.2] text-charcoal [text-align-last:left]">
               {about.paragraphs[2]}
             </p>
           </Reveal>
 
-          <div className="mt-16 grid gap-10 border-t border-charcoal/10 pt-12 sm:grid-cols-3">
+          <div className="mt-14 grid gap-10 border-t border-charcoal/10 pt-10 sm:grid-cols-3">
             {about.pillars.map((p, i) => (
               <Reveal key={p.title} delay={0.1 * i}>
-                <span className="font-display text-[1rem] text-green-deep">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-2xl text-charcoal">{p.title}</h3>
-                <p className="mt-2 text-[1rem] leading-relaxed text-charcoal/60">{p.text}</p>
+                <h3 className="font-display text-2xl text-charcoal">{p.title}</h3>
+                <p className="mt-2 text-[1rem] leading-relaxed text-charcoal/65">{p.text}</p>
               </Reveal>
             ))}
           </div>

@@ -6,7 +6,7 @@ import MapTour from './MapTour.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
-export default function Lightbox({ items, index, onClose, onIndex }) {
+export default function Lightbox({ items, index, tour = false, onClose, onIndex }) {
   const open = index !== null;
   const item = open ? items[index] : null;
 
@@ -72,7 +72,7 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
                     onClick={(e) => e.stopPropagation()}
                   />
                 ) : item.category === 'illustrated-maps' ? (
-                  <MapTour src={item.full} alt={`${categoryName(item.category)} project`} />
+                  <MapTour src={item.full} alt={`${categoryName(item.category)} project`} autoStart={tour} />
                 ) : (
                   <img
                     src={item.full}

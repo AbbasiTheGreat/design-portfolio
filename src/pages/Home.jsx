@@ -7,7 +7,7 @@ import About from '../sections/About.jsx';
 import Services from '../sections/Services.jsx';
 import Team from '../sections/Team.jsx';
 import Testimonials from '../sections/Testimonials.jsx';
-import CallToAction from '../sections/CallToAction.jsx';
+import Contact from '../sections/Contact.jsx';
 
 export default function Home() {
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function Home() {
       <Services />
       <Team />
       <Testimonials />
-      <CallToAction />
+      <Contact />
     </>
   );
 }

@@ -6,16 +6,22 @@ import { Reveal, RevealImage, SectionHeading } from '../components/ui.jsx';
 
 export default function Featured() {
   return (
-    <section id="work" className="bg-ivory-50 py-28 lg:py-40">
-      <div className="container-site">
+    <section id="work" className="relative overflow-hidden bg-ivory-50 py-20 lg:py-28">
+      {/* Brand-mark watermark, centred behind the section */}
+      <img
+        src="/brand/mark.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[60%] -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.1] lg:h-[88%]"
+      />
+      <div className="container-site relative">
         <SectionHeading
-          number="01"
           eyebrow="Featured Work"
-          title={<>A Selection of Ideas <br className="hidden md:block" />Brought to Life</>}
-          intro="Brand identities, publications, illustration and campaigns — a glimpse of the work we are proud to put our name to."
+          title={<>A Glimpse of Our <br className="hidden md:block" />Creative Work</>}
+          intro="Brand identities, publications, illustration and campaigns — work we are proud to put our name to."
         />
 
-        <div className="mt-20 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
+        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-10">
           {featured.map((item, i) => (
             <Reveal key={i} delay={i * 0.1}>
               <Link to={item.to} className="group block" aria-label={`${item.title} — ${item.category}`}>
@@ -32,14 +38,11 @@ export default function Featured() {
                     </span>
                   </div>
                 </div>
-                <div className="mt-6 flex items-start justify-between gap-6 border-t border-charcoal/10 pt-5">
-                  <div>
-                    <h3 className="font-display text-[1.7rem] leading-[1.05] text-charcoal transition-colors duration-500 group-hover:text-green-deep">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[0.85rem] uppercase tracking-[0.2em] text-stone">{item.category}</p>
-                  </div>
-                  <span className="font-display text-lg text-charcoal/30">{String(i + 1).padStart(2, '0')}</span>
+                <div className="mt-6 border-t border-charcoal/10 pt-5">
+                  <h3 className="font-display text-[1.7rem] leading-[1.05] text-charcoal transition-colors duration-500 group-hover:text-green-deep">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-[0.85rem] uppercase tracking-[0.2em] text-stone">{item.category}</p>
                 </div>
               </Link>
             </Reveal>

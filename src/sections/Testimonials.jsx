@@ -115,7 +115,7 @@ export default function Testimonials() {
   if (!total) return null;
 
   return (
-    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-28 lg:py-40">
+    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden bg-ivory-100 py-20 lg:py-28">
       {/* Brand-mark watermark, lower left — behind the end of the quote and the name */}
       <img
         src="/brand/mark.png"
@@ -126,7 +126,7 @@ export default function Testimonials() {
       <div className="container-site relative">
         <div className="text-center">
           <Reveal>
-            <span className="eyebrow justify-center !text-[1.05rem] text-charcoal/75 sm:!text-[1.15rem]"><span className="text-green">05</span>Testimonials</span>
+            <span className="eyebrow eyebrow-lg justify-center text-charcoal/75">Testimonials</span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="heading-lg mt-6 text-charcoal">Here’s What Our Clients Say</h2>
@@ -135,7 +135,7 @@ export default function Testimonials() {
 
         <Reveal delay={0.2}>
           <div
-            className="relative mx-auto mt-16 max-w-5xl"
+            className="relative mx-auto mt-12 max-w-5xl"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}

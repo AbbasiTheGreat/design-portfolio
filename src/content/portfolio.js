@@ -9,22 +9,19 @@ const imageManifest = Object.values(
 const videoItems =
   Object.values(import.meta.glob('./videos.generated.json', { eager: true, import: 'default' }))[0] ?? [];
 
+// Illustrated Maps always comes first (and is the default tab); the rest keep
+// their manifest order.
+const FIRST = 'illustrated-maps';
 export const categories = [
   ...imageManifest.categories,
   ...(videoItems.length ? [{ name: 'Motion Graphics', slug: 'motion-graphics' }] : []),
-];
+].sort((a, b) => (b.slug === FIRST) - (a.slug === FIRST));
+
+export const defaultCategory = categories[0]?.slug ?? '';
 
 const byCategory = new Map(categories.map((c) => [c.slug, []]));
 for (const item of [...imageManifest.items, ...videoItems]) byCategory.get(item.category)?.push(item);
 
-// "All" view interleaves categories so the grid reads as a curated mix.
-function interleave(lists) {
-  const out = [];
-  const max = Math.max(0, ...lists.map((l) => l.length));
-  for (let i = 0; i < max; i++) for (const l of lists) if (l[i]) out.push(l[i]);
-  return out;
-}
-
-export const allItems = interleave([...byCategory.values()]);
-export const itemsFor = (slug) => (slug && byCategory.has(slug) ? byCategory.get(slug) : allItems);
+export const isCategory = (slug) => byCategory.has(slug);
+export const itemsFor = (slug) => byCategory.get(slug) ?? [];
 export const categoryName = (slug) => categories.find((c) => c.slug === slug)?.name ?? '';

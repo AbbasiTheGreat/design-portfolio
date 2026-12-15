@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { nav, contact } from '../content/site.js';
-import { Arrow } from './ui.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -57,11 +56,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-4">
-            <Link to="/contact" className={`btn hidden !py-3 sm:inline-flex ${overDark ? 'btn-light' : 'btn-dark'}`}>
-              <span>Contact</span>
-              <Arrow className="btn-arrow h-2.5 w-5" />
-            </Link>
+          <div className="flex items-center gap-4 xl:hidden">
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -96,7 +91,7 @@ export default function Header() {
               </button>
             </div>
             <nav aria-label="Mobile" className="container-site flex flex-1 flex-col justify-center gap-2">
-              {[...nav, { label: 'Contact', to: '/contact' }].map((item, i) => (
+              {nav.map((item, i) => (
                 <motion.div
                   key={item.label}
                   initial={{ opacity: 0, y: 30 }}
@@ -104,7 +99,6 @@ export default function Header() {
                   transition={{ duration: 0.8, ease, delay: 0.25 + i * 0.06 }}
                 >
                   <Link to={item.to} className="group flex items-baseline gap-5 py-1">
-                    <span className="w-6 text-[0.85rem] text-green">{String(i + 1).padStart(2, '0')}</span>
                     <span className="font-display text-[clamp(2.2rem,9vw,3.5rem)] leading-[1.05] transition-colors group-hover:text-green">
                       {item.label}
                     </span>

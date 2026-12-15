@@ -38,6 +38,10 @@
   .eyebrow {
     @apply inline-flex items-center gap-3 font-sans text-[0.8rem] font-medium uppercase tracking-eyebrow;
   }
+  /* Larger label used for section headings on the landing page */
+  .eyebrow-lg {
+    @apply text-[1.05rem] sm:text-[1.15rem];
+  }
   .eyebrow::before {
     content: '';
     @apply block h-px w-8 bg-green;

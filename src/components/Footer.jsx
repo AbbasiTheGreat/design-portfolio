@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container-site grid gap-14 border-b border-ivory/10 py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <img src="/brand/wordmark-light.png" alt="Design Vision" className="h-16 w-auto" />
-          <p className="mt-8 max-w-sm font-display text-2xl leading-[1.15] text-ivory/85">{brand.closingLine}</p>
+          <p className="mt-8 max-w-sm font-display text-2xl leading-[1.15] text-ivory/85">{brand.tagline}</p>
         </div>
 
         <div className="lg:col-span-3 lg:col-start-7">
@@ -50,14 +50,13 @@ export default function Footer() {
               ))}
             </ul>
           )}
-          <Link to="/contact" className="btn btn-outline-light mt-10">
+          <Link to="/#contact" className="btn btn-outline-light mt-10">
             <span>Start a Project</span>
           </Link>
         </div>
       </div>
-      <div className="container-site flex flex-col justify-between gap-3 py-7 text-[0.85rem] text-ivory/40 sm:flex-row">
+      <div className="container-site py-7 text-[0.85rem] text-ivory/40">
         <span>© {year} {brand.name}. All rights reserved.</span>
-        <span>{brand.tagline}</span>
       </div>
     </footer>
   );

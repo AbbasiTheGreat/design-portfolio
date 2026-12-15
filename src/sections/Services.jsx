@@ -22,21 +22,29 @@ export default function Services() {
     return () => window.removeEventListener('resize', measure);
   }, [measure]);
 
+  // Cards are exactly 1 / 2 / 3 per view, so moving by the track's width
+  // brings in a whole new set — no part of the previous cards stays visible.
   const step = (dir) => {
     const el = track.current;
-    const card = el?.querySelector('li');
-    if (!card) return;
-    el.scrollBy({ left: dir * card.offsetWidth, behavior: 'smooth' });
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' });
   };
 
   return (
-    <section id="services" className="scroll-mt-20 overflow-hidden bg-charcoal-900 py-28 text-ivory lg:py-40">
-      <div className="container-site">
+    <section id="services" className="relative scroll-mt-20 overflow-hidden bg-charcoal-900 py-20 text-ivory lg:py-28">
+      {/* Brand-mark watermark, lower left */}
+      <img
+        src="/brand/mark.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-16 bottom-[4%] h-[30%] select-none opacity-[0.1] md:-left-10 md:h-[42%] lg:-left-6 lg:h-[52%]"
+      />
+      <div className="container-site relative">
         {/* Heading */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <span className="eyebrow !text-[0.8rem] text-ivory/70"><span className="text-green">03</span>Our Services</span>
+              <span className="eyebrow eyebrow-lg text-ivory/75">Our Services</span>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="heading-lg mt-6">What We Do</h2>
@@ -51,7 +59,7 @@ export default function Services() {
         </div>
 
         {/* Single-row slider: swipe / trackpad / arrow buttons */}
-        <Reveal className="relative mt-20 md:px-20">
+        <Reveal className="relative mt-14 md:px-20 lg:mt-16">
           {/* Side arrows (tablet & desktop) sit in their own gutters beside the
               cards — never on top of them. */}
           <button
@@ -79,27 +87,43 @@ export default function Services() {
             onScroll={measure}
             tabIndex={0}
             aria-label="Our services — scroll sideways to see all"
-            className="-mx-px flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-l border-ivory/10 [scrollbar-width:none] focus-visible:outline-offset-8 [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain border-l border-ivory/10 [scrollbar-width:none] focus-visible:outline-offset-8 [&::-webkit-scrollbar]:hidden"
           >
-            {services.map((s, i) => (
+            {services.map((s) => (
               <li
                 key={s.title}
-                className="group relative w-[85%] shrink-0 snap-start border-y border-r border-ivory/10 sm:w-[46%] lg:w-[31%] xl:w-[29%]"
+                className="group relative w-full shrink-0 snap-start border-y border-r border-ivory/10 sm:w-1/2 lg:w-1/3"
               >
-                <div className="relative z-10 flex h-full min-h-[340px] flex-col p-9 lg:min-h-[400px] lg:p-11">
-                  <span className="font-display text-xl text-green transition-colors duration-500 group-hover:text-charcoal-900">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-auto font-display text-[2rem] leading-[1.05] transition-colors duration-500 group-hover:text-charcoal-900 lg:text-[2.5rem]">
+                {/* Every card uses the same layout, so titles and descriptions
+                    start on the same line across the row. */}
+                <div className="relative z-10 flex h-full min-h-[320px] flex-col p-9 lg:min-h-[360px] lg:p-11">
+                  <span className="block h-px w-10 bg-green transition-colors duration-500 group-hover:bg-charcoal-900" />
+                  <h3 className="mt-10 min-h-[3.15em] font-display text-[2rem] leading-[1.05] transition-colors duration-500 group-hover:text-charcoal-900 lg:text-[2.5rem]">
                     {s.title}
                   </h3>
-                  <p className="mt-5 text-[1rem] leading-relaxed text-ivory/65 transition-colors duration-500 group-hover:text-charcoal-900/80 lg:text-[1.08rem]">
+                  <p className="mt-6 text-[1rem] leading-relaxed text-ivory/65 transition-colors duration-500 group-hover:text-charcoal-900/80 lg:text-[1.08rem]">
                     {s.text}
                   </p>
                 </div>
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-green transition-transform duration-700 ease-lux group-hover:scale-y-100" />
               </li>
             ))}
+            {/* Desktop shows 3 cards per page: this card fills the last page so
+                it never has to repeat a service from the page before. */}
+            {services.length % 3 !== 0 && (
+              <li className="relative hidden shrink-0 snap-start border-y border-r border-ivory/10 lg:block lg:w-1/3">
+                <Link to="/#contact" className="group relative flex h-full min-h-[360px] flex-col p-11">
+                  <span className="relative z-10 block h-px w-10 bg-green transition-colors duration-500 group-hover:bg-charcoal-900" />
+                  <h3 className="relative z-10 mt-10 min-h-[3.15em] font-display text-[2.5rem] leading-[1.05] text-green transition-colors duration-500 group-hover:text-charcoal-900">
+                    Have Something Else in Mind?
+                  </h3>
+                  <span className="relative z-10 mt-6 inline-flex items-center gap-3 text-[0.85rem] font-medium uppercase tracking-[0.2em] text-ivory/80 transition-colors duration-500 group-hover:text-charcoal-900">
+                    Let’s Talk <Arrow className="h-3 w-6" />
+                  </span>
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-green transition-transform duration-700 ease-lux group-hover:scale-y-100" />
+                </Link>
+              </li>
+            )}
           </ul>
         </Reveal>
 
@@ -135,7 +159,7 @@ export default function Services() {
             </span>
           </div>
 
-          <Link to="/contact" className="btn btn-outline-light self-start sm:self-auto">
+          <Link to="/#contact" className="btn btn-outline-light self-start sm:self-auto">
             <span>Discuss Your Project</span>
             <Arrow className="btn-arrow h-3 w-6" />
           </Link>

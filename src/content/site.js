@@ -2,7 +2,7 @@
 
 export const brand = {
   name: 'Design Vision',
-  tagline: 'Design That Speaks. Vision that Inspires.',
+  tagline: 'Design that Speaks, Vision that Inspires',
   closingLine: "We don't just create designs. We create identities that leave a lasting impression.",
 };
 
@@ -29,6 +29,7 @@ export const nav = [
   { label: 'Services', to: '/#services' },
   { label: 'Our Team', to: '/#team' },
   { label: 'Testimonials', to: '/#testimonials' },
+  { label: 'Contact Us', to: '/#contact' },
 ];
 
 // DUMMY hero slides — swap `image` for the final banner artwork.
@@ -74,9 +75,9 @@ export const about = {
   eyebrow: 'About Us',
   title: 'A Creative Studio With a Vision',
   paragraphs: [
-    "Design Vision is a creative design agency built around bold ideas, thoughtful creativity, and meaningful visual communication. We believe great design is more than just aesthetics; it's about telling stories, building identities, and creating lasting impressions.",
-    'From branding and graphic design to digital creatives and visual storytelling, we transform ideas into impactful designs that connect brands with their audiences. Every project is an opportunity to explore new perspectives, think creatively, and deliver work that stands out.',
-    'At Design Vision, we bring creativity and strategy together to turn visions into visuals.',
+    'We are the minds behind the visuals, the ideas behind the identities, and the creative force that turns ordinary concepts into something worth remembering.',
+    'Design Vision is built on curiosity, experimentation, and an instinct for seeing things differently. We challenge the obvious, play with perspectives, and create work that has its own voice.',
+    'No borrowed ideas. No predictable outcomes. Just thoughtful creativity with a unique point of view.',
   ],
   pillars: [
     { title: 'Bold Ideas', text: 'Concepts with a clear point of view.' },
@@ -91,6 +92,8 @@ export const services = [
   { title: 'Illustration & Digital Art', text: 'Expressive, original artwork that brings concepts and stories to life.' },
   { title: 'Social Media Creatives', text: 'Scroll-stopping campaigns and content designed for every platform.' },
   { title: 'Motion Graphics', text: 'Animated stories and explainers that move audiences — literally.' },
+  { title: 'Web Designing', text: 'Elegant, user-friendly websites designed to reflect your brand and engage your audience.' },
+  { title: 'Web Development', text: 'Fast, responsive and secure websites, built to perform beautifully on every device.' },
   { title: 'Development Sector Communication', text: 'Clear, culturally aware material for UN agencies and NGOs, in English and Urdu.' },
 ];
 
@@ -155,7 +158,7 @@ export const testimonials = [
     quote:
       'I hired them back in 2022 to design a handbook, and it turned out to be a really good experience. They were easy to work with, open to feedback and understood what I was looking for. I particularly liked how they brought their own creative input while respecting my requirements. I was happy with how the handbook turned out. Definitely worth recommending!',
     name: 'Siddiqui Mehdi',
-    role: 'Advisor Marketing Mastery',
+    role: 'Founder, Advisor Marketing Mastery',
     photo: '/testimonials/siddiqui-mehdi.webp',
     link: 'https://www.linkedin.com/in/irtazamehdi/',
   },

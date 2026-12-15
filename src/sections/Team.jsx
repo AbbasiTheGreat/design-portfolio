@@ -19,18 +19,13 @@ export default function Team() {
   const [lead, ...members] = team;
 
   return (
-    <section id="team" className="scroll-mt-20 bg-ivory-50 pt-28 lg:pt-40">
+    <section id="team" className="scroll-mt-20 bg-ivory-50 pt-20 lg:pt-28">
       <div className="container-site">
-        <SectionHeading
-          number="04"
-          eyebrow="Meet Our Creative Team"
-          title={<>The People <br className="hidden md:block" />Behind the Work</>}
-          intro={teamTagline}
-        />
+        <SectionHeading eyebrow="Meet Our Amazing Team" intro={teamTagline} />
       </div>
 
       {/* Lead: large editorial split with brand-mark watermark */}
-      <div className="relative mt-20 overflow-hidden bg-ivory-100 py-24 lg:mt-24 lg:py-32">
+      <div className="relative mt-12 overflow-hidden bg-ivory-100 py-20 lg:mt-14 lg:py-24">
         <img
           src="/brand/mark.png"
           alt=""
@@ -43,7 +38,7 @@ export default function Team() {
           </Reveal>
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
-              <span className="eyebrow !text-[0.9rem] !tracking-[0.18em] text-charcoal/80"><span className="text-green">01</span>{lead.role}</span>
+              <span className="eyebrow !text-[0.9rem] !tracking-[0.18em] text-charcoal/80">{lead.role}</span>
             </Reveal>
             <Reveal delay={0.1}>
               <h3 className="heading-lg mt-6 text-charcoal">{lead.name}</h3>
@@ -61,14 +56,13 @@ export default function Team() {
       </div>
 
       {/* Rest of the team: portrait, name, role, intro */}
-      <div className="container-site grid gap-x-8 gap-y-20 py-24 sm:grid-cols-2 lg:grid-cols-4 lg:py-32">
+      <div className="container-site grid gap-x-8 gap-y-16 py-20 sm:grid-cols-2 lg:grid-cols-4 lg:py-24">
         {members.map((m, i) => (
           <Reveal key={m.name} delay={i * 0.08}>
             <article>
               <Portrait member={m} className="aspect-[4/5]" />
               <div className="mt-7 border-t border-charcoal/10 pt-6">
-                <span className="font-display text-[1rem] text-green-deep">{String(i + 2).padStart(2, '0')}</span>
-                <h3 className="mt-2 font-display text-[1.75rem] leading-[1.05] text-charcoal">{m.name}</h3>
+                <h3 className="font-display text-[1.75rem] leading-[1.05] text-charcoal">{m.name}</h3>
                 <p className="mt-2 text-[0.85rem] font-medium uppercase tracking-[0.14em] text-charcoal/70">{m.role}</p>
                 <blockquote className="mt-5 text-[1.02rem] leading-[1.8] text-charcoal/70">
                   <span className="text-green">“</span>{m.bio}<span className="text-green">”</span>

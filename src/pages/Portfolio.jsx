@@ -1,29 +1,32 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { categories, categoryName, itemsFor } from '../content/portfolio.js';
+import { categories, categoryName, defaultCategory, isCategory, itemsFor } from '../content/portfolio.js';
 import Lightbox from '../components/Lightbox.jsx';
-import { Arrow, Reveal } from '../components/ui.jsx';
+import { CameraIcon } from '../components/MapTour.jsx';
+import { Reveal } from '../components/ui.jsx';
 
 const PAGE = 18;
 const ease = [0.22, 1, 0.36, 1];
+const MAPS = 'illustrated-maps';
 
 export default function Portfolio() {
   const [params, setParams] = useSearchParams();
-  const active = params.get('c') ?? '';
+  const requested = params.get('c');
+  const active = isCategory(requested) ? requested : defaultCategory;
   const items = useMemo(() => itemsFor(active), [active]);
   const [visible, setVisible] = useState(PAGE);
-  const [lightbox, setLightbox] = useState(null);
+  // `tour`: start the map camera tour straight away (opened via "Camera Tour").
+  const [lightbox, setLightbox] = useState({ index: null, tour: false });
 
   useEffect(() => {
     document.title = 'Portfolio — Design Vision';
   }, []);
   useEffect(() => setVisible(PAGE), [active]);
 
-  const select = (slug) => setParams(slug ? { c: slug } : {}, { replace: true });
-  const close = useCallback(() => setLightbox(null), []);
-
-  const tabs = [{ name: 'All', slug: '' }, ...categories];
+  const select = (slug) => setParams({ c: slug }, { replace: true });
+  const close = useCallback(() => setLightbox({ index: null, tour: false }), []);
+  const goTo = useCallback((index) => setLightbox({ index, tour: false }), []);
 
   return (
     <>
@@ -46,11 +49,11 @@ export default function Portfolio() {
       <div className="sticky top-[75px] z-30 border-y border-charcoal/10 bg-ivory-50/90 backdrop-blur-xl">
         <div className="container-site">
           <div className="-mx-1 flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]" role="tablist" aria-label="Filter by category">
-            {tabs.map((t) => {
+            {categories.map((t) => {
               const isActive = t.slug === active;
               return (
                 <button
-                  key={t.slug || 'all'}
+                  key={t.slug}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
@@ -73,7 +76,7 @@ export default function Portfolio() {
       <section className="bg-ivory-50 py-14 lg:py-20">
         <div className="container-site">
           <p className="mb-10 text-[0.85rem] uppercase tracking-[0.2em] text-stone">
-            {active ? categoryName(active) : 'All work'} — {items.length} pieces
+            {categoryName(active)} — {items.length} pieces
           </p>
 
           {items.length === 0 ? (
@@ -81,43 +84,59 @@ export default function Portfolio() {
           ) : (
             <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
               {items.slice(0, visible).map((item, i) => (
-                <motion.button
+                <motion.div
                   key={item.id}
-                  type="button"
-                  onClick={() => setLightbox(i)}
-                  className="group relative mb-6 block w-full overflow-hidden bg-ivory-200 text-left [break-inside:avoid]"
+                  className="group relative mb-6 overflow-hidden bg-ivory-200 [break-inside:avoid]"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-5% 0px' }}
                   transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
-                  aria-label={`Open ${categoryName(item.category)} project ${i + 1}`}
                 >
-                  <img
-                    src={item.src}
-                    width={item.w}
-                    height={item.h}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full transition-transform duration-[1.4s] ease-lux group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span className="absolute inset-x-5 bottom-5 flex translate-y-3 items-center justify-between text-ivory opacity-0 transition-all duration-500 ease-lux group-hover:translate-y-0 group-hover:opacity-100">
-                    <span className="text-[0.8rem] uppercase tracking-[0.2em]">{categoryName(item.category)}</span>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-ivory text-charcoal">
-                      {item.type === 'video' ? (
-                        <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                      )}
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ index: i, tour: false })}
+                    className="relative block w-full text-left"
+                    aria-label={`Open ${categoryName(item.category)} project ${i + 1}`}
+                  >
+                    <img
+                      src={item.src}
+                      width={item.w}
+                      height={item.h}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full transition-transform duration-[1.4s] ease-lux group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <span className="absolute inset-x-5 bottom-5 flex translate-y-3 items-center justify-between text-ivory opacity-0 transition-all duration-500 ease-lux group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="text-[0.8rem] uppercase tracking-[0.2em]">{categoryName(item.category)}</span>
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-ivory text-charcoal">
+                        {item.type === 'video' ? (
+                          <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                        )}
+                      </span>
                     </span>
-                  </span>
-                  {item.type === 'video' && (
-                    <span className="absolute left-4 top-4 rounded-full bg-charcoal-900/70 px-3 py-1.5 text-[0.8rem] uppercase tracking-[0.2em] text-ivory backdrop-blur">
-                      Video
-                    </span>
+                    {item.type === 'video' && (
+                      <span className="absolute left-4 top-4 rounded-full bg-charcoal-900/70 px-3 py-1.5 text-[0.8rem] uppercase tracking-[0.2em] text-ivory backdrop-blur">
+                        Video
+                      </span>
+                    )}
+                  </button>
+
+                  {/* Maps: open straight into the camera tour */}
+                  {item.category === MAPS && item.type !== 'video' && (
+                    <button
+                      type="button"
+                      onClick={() => setLightbox({ index: i, tour: true })}
+                      className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-charcoal-900/80 px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ivory shadow-lg backdrop-blur transition-colors hover:bg-green hover:text-charcoal-900"
+                    >
+                      <CameraIcon />
+                      Camera Tour
+                    </button>
                   )}
-                </motion.button>
+                </motion.div>
               ))}
             </div>
           )}
@@ -133,17 +152,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="bg-charcoal-900 py-24 text-ivory">
-        <div className="container-site flex flex-col items-start justify-between gap-10 md:flex-row md:items-center">
-          <h2 className="heading-lg max-w-2xl">Like what you see? Let’s make yours next.</h2>
-          <Link to="/contact" className="btn btn-light shrink-0">
-            <span>Start a Conversation</span>
-            <Arrow className="btn-arrow h-3 w-6" />
-          </Link>
-        </div>
-      </section>
-
-      <Lightbox items={items} index={lightbox} onClose={close} onIndex={setLightbox} />
+      <Lightbox items={items} index={lightbox.index} tour={lightbox.tour} onClose={close} onIndex={goTo} />
     </>
   );
 }
