@@ -29,6 +29,13 @@ const CATEGORIES = [
   { dir: 'UN WORK', name: 'UNICEF', slug: 'unicef', extraDirs: ['JPEGs'] },
 ];
 
+// Source files that are phone screenshots of the artwork: crop to the artwork
+// only (no status bar, file name or buttons). Keyed "<category slug>/<file slug>".
+const CROPS = {
+  'unicef/img-20191021-wa0011': { left: 0, top: 222, width: 591, height: 836 }, // Theme 1 title (front)
+  'unicef/img-20191021-wa0012': { left: 0, top: 222, width: 591, height: 836 }, // Theme 1 back
+};
+
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp']);
 const SIZES = { thumb: 900, large: 2000 };
 
@@ -50,6 +57,7 @@ async function listImages(dir) {
 async function toWebp(input, output, width, opts = {}) {
   await fs.mkdir(path.dirname(output), { recursive: true });
   const img = sharp(input, { limitInputPixels: false }).rotate();
+  if (opts.extract) img.extract(opts.extract);
   const resized = opts.cover
     ? img.resize(opts.cover.w, opts.cover.h, { fit: 'cover', position: opts.position ?? 'attention' })
     : img.resize({ width, withoutEnlargement: true });
@@ -69,8 +77,9 @@ async function buildPortfolio() {
       seen.add(slug);
       const base = `/portfolio/${cat.slug}/${slug}`;
       try {
-        const thumb = await toWebp(file, path.join(PUBLIC, `${base}-900.webp`), SIZES.thumb);
-        await toWebp(file, path.join(PUBLIC, `${base}-2000.webp`), SIZES.large, { quality: 82 });
+        const extract = CROPS[`${cat.slug}/${slug}`];
+        const thumb = await toWebp(file, path.join(PUBLIC, `${base}-900.webp`), SIZES.thumb, { extract });
+        await toWebp(file, path.join(PUBLIC, `${base}-2000.webp`), SIZES.large, { quality: 82, extract });
         items.push({ id: `${cat.slug}-${slug}`, category: cat.slug, src: `${base}-900.webp`, full: `${base}-2000.webp`, w: thumb.w, h: thumb.h });
         process.stdout.write('.');
       } catch (err) {
