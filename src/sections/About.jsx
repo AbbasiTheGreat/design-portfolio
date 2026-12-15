@@ -41,13 +41,13 @@ export default function About() {
             <span className="mt-10 block h-px w-16 bg-green" />
           </Reveal>
           {/* All text left-aligned and justified (client request) */}
-          <div className="mt-10 space-y-6 text-justify text-[1.12rem] leading-[1.85] text-charcoal/75 hyphens-auto [text-align-last:left]">
+          <div className="mt-10 space-y-6 text-justify text-[1.12rem] leading-[1.85] text-charcoal/75 hyphens-none [text-align-last:left]">
             {about.paragraphs.slice(0, 2).map((p, i) => (
               <Reveal key={i} delay={0.2 + i * 0.1}><p>{p}</p></Reveal>
             ))}
           </div>
           <Reveal delay={0.3}>
-            <p className="mt-10 text-justify font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.2] text-charcoal [text-align-last:left]">
+            <p className="mt-10 text-justify hyphens-none font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.2] text-charcoal [text-align-last:left]">
               {about.paragraphs[2]}
             </p>
           </Reveal>

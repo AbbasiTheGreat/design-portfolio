@@ -47,7 +47,7 @@ export default function Team() {
               <span className="mt-10 block h-px w-16 bg-green" />
             </Reveal>
             <Reveal delay={0.2}>
-              <blockquote className="mt-10 hyphens-auto text-justify font-sans text-[clamp(1.1rem,1.5vw,1.35rem)] font-light leading-[1.8] text-charcoal/85 [text-align-last:left]">
+              <blockquote className="mt-10 hyphens-none text-justify font-sans text-[clamp(1.1rem,1.5vw,1.35rem)] font-light leading-[1.8] text-charcoal/85 [text-align-last:left]">
                 <span className="text-green">“</span>{lead.bio}<span className="text-green">”</span>
               </blockquote>
             </Reveal>
