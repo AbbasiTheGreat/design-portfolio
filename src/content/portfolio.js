@@ -19,8 +19,15 @@ export const categories = [
 
 export const defaultCategory = categories[0]?.slug ?? '';
 
+// Pieces kept in the image files but not shown on the site (by item id).
+const HIDDEN = new Set([
+  'unicef-form', // birth-registration application form
+]);
+
 const byCategory = new Map(categories.map((c) => [c.slug, []]));
-for (const item of [...imageManifest.items, ...videoItems]) byCategory.get(item.category)?.push(item);
+for (const item of [...imageManifest.items, ...videoItems]) {
+  if (!HIDDEN.has(item.id)) byCategory.get(item.category)?.push(item);
+}
 
 export const isCategory = (slug) => byCategory.has(slug);
 export const itemsFor = (slug) => byCategory.get(slug) ?? [];
