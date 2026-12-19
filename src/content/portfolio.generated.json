@@ -9,6 +9,10 @@
       "slug": "brand-design"
     },
     {
+      "name": "Brochures",
+      "slug": "brochures"
+    },
+    {
       "name": "Digital Art",
       "slug": "digital-art"
     },
@@ -353,6 +357,22 @@
       "full": "/portfolio/digital-art/5-2000.webp",
       "w": 900,
       "h": 600
+    },
+    {
+      "id": "digital-art-new-1",
+      "category": "digital-art",
+      "src": "/portfolio/digital-art/da-new-1.png",
+      "full": "/portfolio/digital-art/da-new-1.png",
+      "w": 752,
+      "h": 866
+    },
+    {
+      "id": "digital-art-new-2",
+      "category": "digital-art",
+      "src": "/portfolio/digital-art/da-new-2.png",
+      "full": "/portfolio/digital-art/da-new-2.png",
+      "w": 627,
+      "h": 595
     },
     {
       "id": "illustrated-maps-1",
@@ -1129,6 +1149,174 @@
       "full": "/portfolio/unicef/you-should-know-front-urdu-2000.webp",
       "w": 900,
       "h": 1273
+    },
+    {
+      "id": "brochures-1",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-1.jpg",
+      "full": "/portfolio/brochures/brochure-1.jpg",
+      "w": 1600,
+      "h": 1233
+    },
+    {
+      "id": "brochures-2",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-2.jpg",
+      "full": "/portfolio/brochures/brochure-2.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-3",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-3.jpg",
+      "full": "/portfolio/brochures/brochure-3.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-4",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-4.jpg",
+      "full": "/portfolio/brochures/brochure-4.jpg",
+      "w": 1600,
+      "h": 1332
+    },
+    {
+      "id": "brochures-5",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-5.jpg",
+      "full": "/portfolio/brochures/brochure-5.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-6",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-6.jpg",
+      "full": "/portfolio/brochures/brochure-6.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-7",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-7.jpg",
+      "full": "/portfolio/brochures/brochure-7.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-8",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-8.jpg",
+      "full": "/portfolio/brochures/brochure-8.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "brochures-9",
+      "category": "brochures",
+      "src": "/portfolio/brochures/brochure-9.jpg",
+      "full": "/portfolio/brochures/brochure-9.jpg",
+      "w": 1600,
+      "h": 1066
+    },
+    {
+      "id": "social-media-post-1",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-1.jpg",
+      "full": "/portfolio/social-media/post-1.jpg",
+      "w": 1500,
+      "h": 1500
+    },
+    {
+      "id": "social-media-post-2",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-2.jpg",
+      "full": "/portfolio/social-media/post-2.jpg",
+      "w": 960,
+      "h": 960
+    },
+    {
+      "id": "social-media-post-3",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-3.jpg",
+      "full": "/portfolio/social-media/post-3.jpg",
+      "w": 1280,
+      "h": 1280
+    },
+    {
+      "id": "social-media-post-4",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-4.jpg",
+      "full": "/portfolio/social-media/post-4.jpg",
+      "w": 1500,
+      "h": 1500
+    },
+    {
+      "id": "social-media-post-5",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-5.jpg",
+      "full": "/portfolio/social-media/post-5.jpg",
+      "w": 1280,
+      "h": 1280
+    },
+    {
+      "id": "social-media-post-6",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-6.jpg",
+      "full": "/portfolio/social-media/post-6.jpg",
+      "w": 1280,
+      "h": 1280
+    },
+    {
+      "id": "social-media-post-7",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-7.jpg",
+      "full": "/portfolio/social-media/post-7.jpg",
+      "w": 960,
+      "h": 960
+    },
+    {
+      "id": "social-media-post-8",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-8.jpg",
+      "full": "/portfolio/social-media/post-8.jpg",
+      "w": 1500,
+      "h": 1500
+    },
+    {
+      "id": "social-media-post-9",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-9.jpg",
+      "full": "/portfolio/social-media/post-9.jpg",
+      "w": 960,
+      "h": 960
+    },
+    {
+      "id": "social-media-post-10",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-10.jpg",
+      "full": "/portfolio/social-media/post-10.jpg",
+      "w": 960,
+      "h": 960
+    },
+    {
+      "id": "social-media-post-11",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-11.jpg",
+      "full": "/portfolio/social-media/post-11.jpg",
+      "w": 960,
+      "h": 960
+    },
+    {
+      "id": "social-media-post-12",
+      "category": "social-media",
+      "src": "/portfolio/social-media/post-12.jpg",
+      "full": "/portfolio/social-media/post-12.jpg",
+      "w": 960,
+      "h": 960
     }
   ]
 }
