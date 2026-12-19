@@ -1,4 +1,4 @@
-// Global site content. Edit text here — components read from this file.
+﻿// Global site content. Edit text here — components read from this file.
 
 export const brand = {
   name: 'Design Vision',
@@ -66,7 +66,7 @@ export const stats = [
 
 // DUMMY featured work — replace image/title/category with real projects.
 export const featured = [
-  { title: 'Project Name', category: 'Book Design', image: '/images/dummy/featured-1.svg', to: '/portfolio?c=book-design' },
+  { title: 'PIDE Books', category: 'Book Design', image: '/images/featured/pide-books.jpg', to: '/portfolio?c=book-design' },
   { title: 'Project Name', category: 'Brand Design', image: '/images/dummy/featured-2.svg', to: '/portfolio?c=brand-design' },
   { title: 'Project Name', category: 'Publication', image: '/images/dummy/featured-3.svg', to: '/portfolio?c=unicef' },
 ];
@@ -104,7 +104,7 @@ export const team = [
     name: 'Manahil Raza',
     role: 'CEO & Designer',
     photo: '/team/manahil-raza.webp',
-    bio: 'I don’t just design visuals; I shape how ideas are seen, felt, and remembered. Building Design Vission around bold thinking, thoughtful creativity, and design with a point of view.',
+    bio: 'I don’t just design visuals — I shape how ideas are seen, felt, and remembered. Building Design Vision around bold thinking, thoughtful creativity, and design with a unique point of view.',
   },
   {
     name: 'Muzammil Abbasi',
