@@ -127,6 +127,30 @@
       "h": 1349
     },
     {
+      "id": "book-design-new-1",
+      "category": "book-design",
+      "src": "/portfolio/book-design/book-new-1.png",
+      "full": "/portfolio/book-design/book-new-1.png",
+      "w": 4200,
+      "h": 3000
+    },
+    {
+      "id": "book-design-new-2",
+      "category": "book-design",
+      "src": "/portfolio/book-design/book-new-2.png",
+      "full": "/portfolio/book-design/book-new-2.png",
+      "w": 4200,
+      "h": 3000
+    },
+    {
+      "id": "book-design-new-3",
+      "category": "book-design",
+      "src": "/portfolio/book-design/book-new-3.png",
+      "full": "/portfolio/book-design/book-new-3.png",
+      "w": 4200,
+      "h": 3000
+    },
+    {
       "id": "brand-design-1bro",
       "category": "brand-design",
       "src": "/portfolio/brand-design/1bro-900.webp",
