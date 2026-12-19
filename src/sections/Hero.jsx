@@ -5,10 +5,10 @@ import { heroSlides } from '../content/site.js';
 import { Arrow } from '../components/ui.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
-// The banner title changes every 2.7 seconds (client request).
-const DURATION = 2700;
+// Each slide stays visible for 3.5 seconds.
+const DURATION = 3500;
 
-// Quick in/out so each title is fully readable for most of its 2.7 s.
+// Quick in/out so each title is fully readable for most of its 3.5 s.
 const lineVariants = (i) => ({
   hidden: { y: '110%' },
   show: { y: 0, transition: { duration: 0.75, ease, delay: 0.05 + i * 0.08 } },
@@ -27,7 +27,7 @@ export default function Hero() {
 
   const go = useCallback((dir) => setIndex((i) => (i + dir + total) % total), [total]);
 
-  // Restarts after every change, so a manual arrow click gets a full 2.7 s too.
+  // Restarts after every change, so a manual arrow click gets a full 3.5 s too.
   useEffect(() => {
     if (total < 2) return;
     const t = setTimeout(() => go(1), DURATION);
@@ -74,7 +74,7 @@ export default function Hero() {
         transition={{ duration: 2, ease, delay: 0.4 }}
       />
 
-      <div className="container-site relative flex h-full flex-col justify-center pt-24">
+      <div className="container-site relative flex h-full flex-col justify-center pb-24 pt-24">
         <AnimatePresence mode="wait">
           <motion.div key={index} className="max-w-3xl" initial="hidden" animate="show" exit="exit">
             <motion.span className="eyebrow text-ivory/70" variants={fadeVariants(0)}>
@@ -115,7 +115,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll cue + slide arrows */}
-      <div className="absolute inset-x-0 bottom-0">
+      <div className="absolute inset-x-0 bottom-0 z-20">
         <div className="container-site flex items-center justify-between gap-6 pb-8">
           <div className="hidden items-center gap-3 text-[0.8rem] uppercase tracking-[0.3em] text-ivory/50 sm:flex">
             <span className="relative block h-10 w-px overflow-hidden bg-ivory/20">

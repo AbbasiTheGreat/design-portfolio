@@ -18,6 +18,12 @@
   body {
     @apply bg-ivory-50 font-sans font-light text-charcoal antialiased;
   }
+  /* Custom cursor - hide default cursor on desktop */
+  @media (min-width: 1024px) {
+    * {
+      cursor: none !important;
+    }
+  }
   h1, h2, h3, h4 {
     @apply font-display font-normal;
     letter-spacing: -0.01em;
